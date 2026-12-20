@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭлектроМонтаж РА — Электромонтаж и расчет материалов (г. Гал и вся Абхазия)</title>
+    <meta name="description" content="Электромонтаж квартир, частных домов, магазинов, заводов и госучреждений в г. Гал и по всей Абхазии. Калькулятор работ и расходных материалов (РФ).">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a1830',
+                            900: '#0F2547',
+                            800: '#163159',
+                            700: '#1F3864',
+                            600: '#27467d',
+                            50: '#eef3fa',
+                        },
+                        amberx: {
+                            400: '#fbbf24',
+                            500: '#F59E0B',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #F7F4EC;
+            color: #0F241D;
+        }
+        .abh-pattern {
+            background-color: #0B2B22;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.16) 0, transparent 42%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.06) 0, rgba(212, 175, 55, 0.06) 1px, transparent 1px, transparent 18px),
+                repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.06) 0, rgba(212, 175, 55, 0.06) 1px, transparent 1px, transparent 18px);
+        }
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+        .animate-pulse-gold { animation: pulseGold 2.8s ease-in-out infinite; }
+        h1, h2, h3, .font-heading {
+            font-family: 'Montserrat', 'Inter', sans-serif;
+        }
+        /* Скрытие стрелок в number input */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        /* Индустриальная сетка на фоне Hero */
+        .hero-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* Анимация */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.22s ease-out forwards;
+        }
+        /* FAQ аккордеон */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.28s ease, opacity 0.25s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 320px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+        /* Чистый режим печати / PDF */
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #print-area {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <!-- ==================== ОСНОВНОЙ САЙТ (СКРЫВАЕТСЯ ПРИ ПЕЧАТИ) ==================== -->
+    <div id="site-wrapper" class="no-print pb-36 sm:pb-28">
+
+        <!-- 1. ЛИПКАЯ ШАПКА -->
+        <header class="sticky top-0 z-50 abh-pattern backdrop-blur-md border-b border-white/10 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+                <a href="#top" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-amberx-500 text-[#0B2B22] flex items-center justify-center shadow-lg shadow-amberx-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-heading font-extrabold text-white text-base sm:text-lg tracking-tight">
+                            ЭлектроМонтаж <span class="text-amberx-500">РА</span>
+                        </div>
+                        <div class="text-[11px] text-slate-300 font-medium">г. Гал • Вся Абхазия</div>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+                    <a href="#services" class="hover:text-amberx-400 transition">Услуги</a>
+                    <a href="#calculator" onclick="event.preventDefault(); document.getElementById('calculator').scrollIntoView({behavior:'smooth'});" class="hover:text-amberx-400 transition">Калькулятор и материалы</a>
+                    <a href="#steps" class="hover:text-amberx-400 transition">Как мы работаем</a>
+                    <a href="#about" class="hover:text-amberx-400 transition">О нас</a>
+                    <a href="#contacts" class="hover:text-amberx-400 transition">Контакты</a>
+                </nav>
+
+                <div class="hidden md:flex items-center gap-4 shrink-0">
+                    <a href="tel:+79407766779" class="flex items-center gap-2 text-white hover:text-amberx-400 font-semibold text-sm transition">
+                        <i class="fa-solid fa-phone text-amberx-500"></i>
+                        <span>+7 (940) 776-67-79</span>
+                    </a>
+                    <button type="button" data-open-modal="measure"
+                        class="px-5 py-2.5 rounded-xl bg-amberx-500 animate-pulse-gold hover:bg-amberx-400 active:bg-amberx-600 text-[#0B2B22] font-bold text-sm transition shadow-lg shadow-amberx-500/20 cursor-pointer">
+                        Заказать замер
+                    </button>
+                </div>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Открыть меню"
+                    class="lg:hidden w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="hidden lg:hidden bg-[#071C16] border-t border-white/10 px-4 py-4 space-y-2">
+                <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amberx-400 font-medium transition">Услуги</a>
+                <a href="#calculator" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amberx-400 font-medium transition">Калькулятор и материалы</a>
+                <a href="#steps" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amberx-400 font-medium transition">Как мы работаем</a>
+                <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amberx-400 font-medium transition">О нас</a>
+                <a href="#contacts" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amberx-400 font-medium transition">Контакты</a>
+                <div class="pt-3 border-t border-white/10 flex flex-col gap-2.5">
+                    <a href="tel:+79407766779" class="flex items-center justify-center gap-2 py-2.5 text-white font-semibold">
+                        <i class="fa-solid fa-phone text-amberx-500"></i>
+                        <span>+7 (940) 776-67-79</span>
+                    </a>
+                    <button type="button" data-open-modal="measure"
+                        class="w-full py-3 rounded-xl bg-amberx-500 hover:bg-amberx-400 text-[#0B2B22] font-bold text-sm transition cursor-pointer">
+                        Заказать замер
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. ГЛАВНЫЙ ЭКРАН (HERO) -->
+        <section id="top" class="relative abh-pattern text-white overflow-hidden">
+            <div class="hero-grid-bg absolute inset-0 pointer-events-none"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amberx-500/15 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amberx-400 text-xs sm:text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Официальный ИП • УСН 6% • Отдельный выезд • Закуп из РФ</span>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.15] tracking-tight text-white">
+                        Профессиональный электромонтаж в <span class="text-amberx-500">Гале</span> и по всей Абхазии под ключ
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Квартиры, частные дома, магазины, заводы и госучреждения. Автоматически считаем не только стоимость работ, но и точный список расходников с ценами закупки в России (Ozon).
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3.5">
+                        <a href="#calculator"
+                            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-amberx-500 hover:bg-amberx-400 active:bg-amberx-600 text-[#0B2B22] font-bold text-sm sm:text-base transition shadow-xl shadow-amberx-500/20">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Рассчитать работу и материалы</span>
+                        </a>
+                        <button type="button" data-open-modal="measure"
+                            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm sm:text-base transition cursor-pointer">
+                            <i class="fa-solid fa-ruler-combined text-amberx-400"></i>
+                            <span>Вызвать замерщика</span>
+                        </button>
+                        <a href="#home-master" id="hero-husband-btn"
+                            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold text-sm sm:text-base transition">
+                            <i class="fa-solid fa-house-laptop text-amberx-400"></i>
+                            <span>Мастер по дому</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-[#10382C]/80 backdrop-blur border border-white/10 rounded-2xl p-5 flex items-start gap-4 hover:border-amberx-500/50 transition">
+                        <div class="w-11 h-11 rounded-xl bg-amberx-500/15 text-amberx-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-house-chimney text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">2-эт. дом под ключ</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Работа ~200 000 ₽ + расходники</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#10382C]/80 backdrop-blur border border-white/10 rounded-2xl p-5 flex items-start gap-4 hover:border-amberx-500/50 transition">
+                        <div class="w-11 h-11 rounded-xl bg-amberx-500/15 text-amberx-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-boxes-stacked text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">Авторасчет РФ</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Кабель, гофра, щиты, клеммы</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#10382C]/80 backdrop-blur border border-white/10 rounded-2xl p-5 flex items-start gap-4 hover:border-amberx-500/50 transition">
+                        <div class="w-11 h-11 rounded-xl bg-amberx-500/15 text-amberx-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-contract text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">Официально (ИП)</div>
+                            <div class="text-xs text-slate-300 mt-0.5">УСН 6%, безнал, договоры и акты</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#10382C]/80 backdrop-blur border border-white/10 rounded-2xl p-5 flex items-start gap-4 hover:border-amberx-500/50 transition">
+                        <div class="w-11 h-11 rounded-xl bg-amberx-500/15 text-amberx-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-truck-fast text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base">Выезд по всей РА</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Гал, Очамчира, Сухум, Гагра</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. БЛОК «НАШИ УСЛУГИ» (8 КАРТОЧЕК) -->
+        <section id="services" class="py-16 sm:py-24 bg-[#F7F4EC]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-amberx-600 font-bold text-xs uppercase tracking-widest">Что мы делаем</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-[#0B2B22] mt-2">
+                        Наши услуги по электромонтажу
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Полный комплекс работ для частных лиц, бизнеса, промышленных цехов и государственных учреждений строго по нормам ПУЭ.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-house-signal"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Электропроводка в домах и квартирах</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Монтаж с нуля под ключ: штробление, прокладка кабеля в гофре, черновой и чистовой этап установки точек.</p>
+                    </article>
+
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Сборка электрощитов</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Сборка и расключение щитов 12–54 модуля с установкой УЗО, дифавтоматов, реле напряжения и маркировкой.</p>
+                    </article>
+
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Промышленный и коммерческий монтаж</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Заводы, цеха, магазины и офисы. Монтаж металлических лотков, линий 380В и опрессовка наконечников.</p>
+                    </article>
+
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Слаботочные сети и видеонаблюдение</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Прокладка кабелей UTP/интернет и ТВ, установка и настройка камер, видеорегистраторов и домофонов.</p>
+                    </article>
+
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Ввод электроэнергии и заземление</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Монтаж вводного кабеля СИП со столба, установка 1- и 3-фазных счетчиков, устройство контура заземления.</p>
+                    </article>
+
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Пожарная и охранная сигнализация</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Монтаж пожарных и охранных датчиков, прокладка кабеля в коробах и кабель-каналах для любых объектов.</p>
+                    </article>
+
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Ремонт, диагностика и обслуживание</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Поиск короткого замыкания, замена автоматов и розеток, замер сопротивления изоляции и проверка земли.</p>
+                    </article>
+
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amberx-500/60 transition group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-50 text-[#144738] group-hover:bg-amberx-500 group-hover:text-[#0B2B22] flex items-center justify-center text-xl transition">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3 class="font-bold text-[#0B2B22] text-base mt-5">Освещение</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Монтаж точечных светильников (спотов), сборка и навес люстр, LED-подсветка и уличное освещение.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3B. ОТДЕЛЬНЫЙ БЛОК: ДОМАШНИЙ МАСТЕР И НАСТРОЙКА ТЕХНИКИ -->
+        <section id="home-master" class="py-14 sm:py-20 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="abh-pattern text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                    <div class="hero-grid-bg absolute inset-0 pointer-events-none"></div>
+                    <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amberx-400 text-xs sm:text-sm font-semibold">
+                                <i class="fa-solid fa-house-laptop"></i>
+                                <span>Бытовые задачи без лишней суеты</span>
+                            </div>
+                            <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+                                Апсны Амастер • Сервис по дому и технике
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Поможем закрыть повседневные дела по дому и технике в одном выезде: настроить Wi-Fi, подключить стиральную машину или печку, повесить кронштейн или полку.
+                            </p>
+                            <p class="text-amberx-300 text-sm font-medium leading-relaxed">
+                                Не обязательно подбирать формулировки — просто отправьте нам сообщение и прикрепите фотографию того, что нужно сделать дома, а мы подскажем по объему работ и стоимости.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="bg-[#10382C]/90 border border-white/15 rounded-2xl p-5 sm:p-6 space-y-4">
+                                <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-200">
+                                    <div class="flex items-center gap-2"><i class="fa-solid fa-wifi text-amberx-400"></i><span>Wi-Fi и сеть</span></div>
+                                    <div class="flex items-center gap-2"><i class="fa-solid fa-soap text-amberx-400"></i><span>Стиральная машина</span></div>
+                                    <div class="flex items-center gap-2"><i class="fa-solid fa-fire-burner text-amberx-400"></i><span>Плита и печка</span></div>
+                                    <div class="flex items-center gap-2"><i class="fa-solid fa-desktop text-amberx-400"></i><span>Бытовая техника</span></div>
+                                    <div class="flex items-center gap-2"><i class="fa-solid fa-tv text-amberx-400"></i><span>Настройка ТВ</span></div>
+                                    <div class="flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-amberx-400"></i><span>Навеска и быт</span></div>
+                                </div>
+                                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                                    <a href="#contacts" id="btn-photo-request"
+                                        class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amberx-500 hover:bg-amberx-400 text-[#0B2B22] font-bold text-xs sm:text-sm transition">
+                                        <i class="fa-solid fa-camera"></i>
+                                        <span>Отправить фото и задачу</span>
+                                    </a>
+                                    <a href="#calculator"
+                                        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition">
+                                        <span>В калькулятор</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. РАСШИРЕННЫЙ КАЛЬКУЛЯТОР (РАБОТЫ + АВТОРАСХОДНИКИ OZON/РФ) ==================== -->
+        <section id="calculator" class="py-16 sm:py-24 bg-white border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-amberx-600 font-bold text-xs uppercase tracking-widest">Умная смета для мастера и клиента</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-[#0B2B22] mt-2">
+                        Калькулятор работ и расходных материалов (РФ)
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Выбирайте работы — нужные кабели, гофра, подрозетники, автоматы и расходники посчитаются <strong>автоматически</strong> по ориентировочным ценам закупки в России.
+                    </p>
+                </div>
+
+                <!-- Шапка настроек калькулятора -->
+                <div class="abh-pattern text-white rounded-3xl p-4 sm:p-6 shadow-xl mb-6 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button id="tariff-btn-gal" type="button" onclick="if(window.setCalcTariff){window.setCalcTariff('gal');}"
+                            class="px-4 py-3.5 rounded-2xl border-2 text-left flex items-center justify-between gap-3 transition cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg tariff-icon">
+                                    <i class="fa-solid fa-house-chimney"></i>
+                                </span>
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base">Тариф: г. Гал (-15–20%)</div>
+                                    <div class="text-xs opacity-80">Частный сектор, дома и квартиры</div>
+                                </div>
+                            </div>
+                            <i class="tariff-check fa-solid fa-circle-check text-xl text-emerald-500 hidden"></i>
+                        </button>
+
+                        <button id="tariff-btn-abh" type="button" onclick="if(window.setCalcTariff){window.setCalcTariff('abh');}"
+                            class="px-4 py-3.5 rounded-2xl border-2 text-left flex items-center justify-between gap-3 transition cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg tariff-icon">
+                                    <i class="fa-solid fa-building"></i>
+                                </span>
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base">Тариф: Вся Абхазия (Сухум / Гагра)</div>
+                                    <div class="text-xs opacity-80">Выезд, коммерция, безнал (+20–25%)</div>
+                                </div>
+                            </div>
+                            <i class="tariff-check fa-solid fa-circle-check text-xl text-emerald-500 hidden"></i>
+                        </button>
+                    </div>
+
+                    <!-- Настройки УСН и доставки материалов из РФ -->
+                    <div class="pt-3 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs sm:text-sm">
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-amberx-400 font-semibold">
+                            <input id="toggle-usn-tax" type="checkbox" class="w-4 h-4 rounded accent-amberx-500 cursor-pointer">
+                            <span>Безнал (+6% УСН на стоимость работ)</span>
+                        </label>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-emerald-300 font-semibold">
+                                <input id="toggle-delivery" type="checkbox" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer">
+                                <span>+ Доставка из РФ в Абхазию (логистика/закуп)</span>
+                            </label>
+                            <div class="inline-flex items-center gap-1 bg-white/10 border border-white/20 rounded-lg px-2 py-1">
+                                <input id="delivery-percent-input" type="number" min="0" max="100" step="1" value="10"
+                                    class="w-10 bg-transparent text-center font-bold text-white focus:outline-none tabular-nums">
+                                <span class="text-xs text-slate-300">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Три вкладки калькулятора -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-5">
+                    <button id="tab-btn-works" type="button" onclick="window.switchCalcTab && window.switchCalcTab('works')"
+                        class="px-4 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-2 transition cursor-pointer">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>1. Электромонтаж</span>
+                        <span id="tab-badge-works" class="px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
+                    </button>
+
+                    <button id="tab-btn-home" type="button" onclick="window.switchCalcTab && window.switchCalcTab('home')"
+                        class="px-4 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-2 transition cursor-pointer">
+                        <i class="fa-solid fa-house-laptop"></i>
+                        <span>2. Апсны Амастер (быт)</span>
+                        <span id="tab-badge-home" class="px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
+                    </button>
+
+                    <button id="tab-btn-materials" type="button" onclick="window.switchCalcTab && window.switchCalcTab('materials')"
+                        class="px-4 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-2 transition cursor-pointer">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>3. Расходники (РФ)</span>
+                        <span id="tab-badge-materials" class="px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
+                    </button>
+                </div>
+
+                <!-- ===== ВКЛАДКА 1: РАБОТЫ ===== -->
+                <div id="tab-panel-works" class="space-y-4">
+                    <!-- Панель фильтров и кнопок -->
+                    <div class="bg-[#F7F4EC] rounded-2xl border border-slate-200 p-3.5 sm:p-4 space-y-3">
+                        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                            <div class="relative flex-1">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input id="works-search-input" type="text" placeholder="Поиск по работам (например: кабель, штробление, щит, СИП)..."
+                                    class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700">
+                            </div>
+                            <label class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition cursor-pointer select-none shrink-0">
+                                <input id="works-selected-only" type="checkbox" class="w-4 h-4 rounded accent-navy-700 cursor-pointer">
+                                <span class="text-xs sm:text-sm font-semibold text-slate-700">Только выбранные</span>
+                            </label>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-200">
+                            <button id="btn-load-example" type="button"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#144738] hover:bg-navy-600 text-white text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
+                                <i class="fa-solid fa-house-chimney text-amberx-400"></i>
+                                <span>Пример: 2-эт. дом (~200 000 ₽ работа)</span>
+                            </button>
+                            <button id="btn-toggle-all-cats" type="button"
+                                class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                <i class="fa-solid fa-up-down"></i>
+                                <span id="toggle-all-cats-label">Свернуть все</span>
+                            </button>
+                            <button id="btn-reset-works" type="button"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-700 hover:text-rose-700 text-xs sm:text-sm font-semibold transition cursor-pointer ml-auto">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Сбросить работы</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="works-container" class="space-y-4"></div>
+                </div>
+
+                <!-- ===== ВКЛАДКА 2: АПСНЫ АМАСТЕР (БЫТ, ТЕХНИКА, ПК) ===== -->
+                <div id="tab-panel-home" class="hidden space-y-4">
+                    <div class="bg-[#F7F4EC] rounded-2xl border border-amberx-500/30 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="font-heading font-bold text-[#0B2B22] text-base sm:text-lg">
+                                Апсны Амастер — полный перечень бытовых и технических работ
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700">
+                                Wi-Fi и роутеры, стиральные машины, плиты и печки, настройка ПК и чистка от пыли, установка Windows, Smart TV, навеска кронштейнов, полок и мелкий ремонт по фото.
+                            </p>
+                        </div>
+                        <a href="#contacts" id="btn-home-photo"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B2B22] hover:bg-[#144738] text-amberx-400 font-bold text-xs sm:text-sm shrink-0 transition">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Отправить фото задачи</span>
+                        </a>
+                    </div>
+                    <div id="home-works-container" class="space-y-4"></div>
+                </div>
+
+                <!-- ===== ВКЛАДКА 3: РАСХОДНЫЕ МАТЕРИАЛЫ (РФ / OZON) ===== -->
+                <div id="tab-panel-materials" class="hidden space-y-4">
+                    <div class="bg-[#F7F4EC] rounded-2xl border border-slate-200 p-4 space-y-3">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <label class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border-2 border-emerald-500/40 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm cursor-pointer select-none">
+                                    <input id="toggle-auto-materials" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" checked>
+                                    <span>Авторасчет по выбранным работам</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer select-none text-xs sm:text-sm font-semibold text-slate-700">
+                                    <input id="materials-selected-only" type="checkbox" class="w-4 h-4 rounded accent-navy-700 cursor-pointer">
+                                    <span>Только нужные (>0)</span>
+                                </label>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button id="btn-recalc-materials" type="button"
+                                    class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-[#0B2B22] text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                    <i class="fa-solid fa-arrows-rotate text-[#144738]"></i>
+                                    <span>Пересчитать автоматически</span>
+                                </button>
+                                <button id="btn-open-material-modal" type="button"
+                                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>+ Добавить расходник</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <i class="fa-solid fa-circle-info text-[#144738] mr-1"></i>
+                            Цены ориентировочные по закупке в России / в РФ (в рублях). Вы можете в любой момент изменить цену или количество вручную — такие позиции помечаются значком <strong>«вручную»</strong> и не перезаписываются авторасчетом до нажатия «Пересчитать автоматически».
+                        </p>
+                    </div>
+
+                    <!-- Таблица/список расходников -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="hidden md:grid grid-cols-12 gap-3 px-5 py-3 abh-pattern text-white text-xs font-bold uppercase tracking-wider">
+                            <div class="col-span-5">Наименование материала (РФ)</div>
+                            <div class="col-span-2 text-center">Цена за ед. (₽)</div>
+                            <div class="col-span-3 text-center">Количество</div>
+                            <div class="col-span-2 text-right">Сумма (₽)</div>
+                        </div>
+                        <div id="materials-container" class="divide-y divide-slate-100"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. КАК МЫ РАБОТАЕМ (4 ШАГА) -->
+        <section id="steps" class="py-16 sm:py-24 bg-[#F7F4EC]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-amberx-600 font-bold text-xs uppercase tracking-widest">Порядок работы</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-[#0B2B22] mt-2">
+                        Как мы работаем
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        От заявки и точного списка материалов в РФ до проверки линий под нагрузкой и подписания актов.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amberx-400 font-heading font-black text-xl flex items-center justify-center mb-5">01</div>
+                        <h3 class="font-bold text-[#0B2B22] text-base">Заявка и бесплатный замер</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Выезжаем на объект, осматриваем стены и ввод, составляем список точек и нагрузки.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amberx-400 font-heading font-black text-xl flex items-center justify-center mb-5">02</div>
+                        <h3 class="font-bold text-[#0B2B22] text-base">Смета, материалы и договор</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Фиксируем стоимость работ в договоре и выдаем точный список закупки материалов (РФ).</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amberx-400 font-heading font-black text-xl flex items-center justify-center mb-5">03</div>
+                        <h3 class="font-bold text-[#0B2B22] text-base">Монтаж по правилам ПУЭ</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Аккуратное штробление, прокладка кабеля в гофре, пайка/гильзовка коробок и сборка щита.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-amberx-500 text-[#0B2B22] font-heading font-black text-xl flex items-center justify-center mb-5">04</div>
+                        <h3 class="font-bold text-[#0B2B22] text-base">Проверка и сдача объекта</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Тестируем автоматику и линии под нагрузкой, подписываем акты выполненных работ с гарантией.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. О КОМПАНИИ / ДЛЯ БИЗНЕСА И ГОССЕКТОРА -->
+        <section id="about" class="py-16 sm:py-24 abh-pattern text-white relative overflow-hidden">
+            <div class="hero-grid-bg absolute inset-0 pointer-events-none"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="text-amberx-400 font-bold text-xs uppercase tracking-widest">О компании</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-white mt-2 leading-tight">
+                        Надежный подрядчик для частных лиц, бизнеса и госсектора
+                    </h2>
+                    <p class="text-slate-300 mt-4 text-sm sm:text-base leading-relaxed">
+                        «ЭлектроМонтаж РА» работает официально (ИП, УСН 6%) в Республике Абхазия. Берем частные дома, квартиры, магазины, цеха и готовим пакеты документов для госучреждений и тендеров.
+                    </p>
+
+                    <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 bg-white/5 border border-white/10 rounded-xl p-4">
+                            <i class="fa-solid fa-circle-check text-amberx-400 mt-0.5 text-lg shrink-0"></i>
+                            <span class="text-sm font-medium text-white">Безналичный расчет и акты (УСН 6%)</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/5 border border-white/10 rounded-xl p-4">
+                            <i class="fa-solid fa-circle-check text-amberx-400 mt-0.5 text-lg shrink-0"></i>
+                            <span class="text-sm font-medium text-white">Удостоверения по электробезопасности</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/5 border border-white/10 rounded-xl p-4">
+                            <i class="fa-solid fa-circle-check text-amberx-400 mt-0.5 text-lg shrink-0"></i>
+                            <span class="text-sm font-medium text-white">Помощь с закупом материалов в РФ</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/5 border border-white/10 rounded-xl p-4">
+                            <i class="fa-solid fa-circle-check text-amberx-400 mt-0.5 text-lg shrink-0"></i>
+                            <span class="text-sm font-medium text-white">Опыт работы с сетями 220В и 380В</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-[#10382C]/90 border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+                        <h3 class="font-heading font-bold text-xl text-white">Нужно КП для тендера или объекта?</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Отправьте план помещения или задачу — подготовим официальное коммерческое предложение с печатью ИП и списком материалов.
+                        </p>
+                        <button type="button" data-open-modal="measure"
+                            class="w-full py-3.5 rounded-xl bg-amberx-500 hover:bg-amberx-400 text-[#0B2B22] font-bold text-sm transition cursor-pointer">
+                            Запросить коммерческое предложение
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FAQ -->
+        <section id="faq" class="py-16 sm:py-24 bg-[#F7F4EC]">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-amberx-600 font-bold text-xs uppercase tracking-widest">Ответы на вопросы</span>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-[#0B2B22] mt-2">
+                        Частые вопросы (FAQ)
+                    </h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-[#0B2B22] text-sm sm:text-base cursor-pointer">
+                            <span>Как работает автоматический расчет расходников?</span>
+                            <i class="faq-icon fa-solid fa-chevron-down text-amberx-500 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+                                Как только вы указываете количество работ во вкладке «Работы», во вкладке «Расходные материалы (РФ)» автоматически добавляются кабель, гофра, клипсы, подрозетники, гипс, клеммы Wago, изолента, DIN-рейки, автоматы и другие расходники в реальных монтажных пропорциях.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-[#0B2B22] text-sm sm:text-base cursor-pointer">
+                            <span>Сколько стоит 2-этажный дом под ключ с материалами?</span>
+                            <i class="faq-icon fa-solid fa-chevron-down text-amberx-500 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+                                В г. Гал работа составляет около <strong>190 000 – 210 000 ₽</strong>. Бюджет на расходники при закупке в РФ (кабель ГОСТ, гофра, автоматы, щиты, розетки, светильники, заземление) рассчитывается прямо в калькуляторе выше при нажатии «Пример: 2-эт. дом».
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-[#0B2B22] text-sm sm:text-base cursor-pointer">
+                            <span>Зачем нужна галочка «+ Доставка из РФ в Абхазию»?</span>
+                            <i class="faq-icon fa-solid fa-chevron-down text-amberx-500 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="pb-5 text-sm text-slate-600 leading-relaxed">
+                                Если вы заказываете кабель, щиты и автоматику в России (со складов в РФ), можно сразу заложить процент на перевозку, растаможку и логистику (по умолчанию 10%). Процент легко меняется вручную.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. КОНТАКТЫ И ФОРМА ЗАЯВКИ -->
+        <section id="contacts" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-amberx-600 font-bold text-xs uppercase tracking-widest">Контакты</span>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-[#0B2B22] mt-2">
+                            Свяжитесь с нами
+                        </h2>
+                        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                            Ответим на вопросы, поможем подобрать материалы в РФ и договоримся о бесплатном выезде.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F7F4EC] border border-slate-200">
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amberx-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-slate-500 uppercase">Адрес и выезд</div>
+                                <div class="font-bold text-[#0B2B22] text-sm sm:text-base mt-0.5">Республика Абхазия, г. Гал</div>
+                                <div class="text-xs text-slate-600">Выезд по всей РА (Очамчира, Сухум, Гагра, Пицунда)</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F7F4EC] border border-slate-200">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-slate-500 uppercase">Телефон / WhatsApp</div>
+                                <a href="tel:+79407766779" class="font-bold text-[#0B2B22] hover:text-amberx-600 text-base mt-0.5 block transition">+7 (940) 776-67-79</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="bg-[#F7F4EC] border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-[#0B2B22]">Оставить заявку</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Ваше имя *</label>
+                                <input id="contact-name" type="text" required placeholder="Например: Даур"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500/30 focus:border-amberx-500">
+                            </div>
+                            <div>
+                                <label for="contact-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Телефон / WhatsApp *</label>
+                                <input id="contact-phone" type="tel" required placeholder="+7 (940) ___ - __ - __"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500/30 focus:border-amberx-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact-comment" class="block text-xs font-semibold text-slate-700 mb-1.5">Расчет / комментарий</label>
+                            <textarea id="contact-comment" rows="5" placeholder="Нажмите «Отправить в заявку» в нижней панели калькулятора, чтобы сюда автоматически вставился полный список работ и материалов..."
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amberx-500/30 focus:border-amberx-500 resize-y"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="contact-photo" class="block text-xs font-semibold text-slate-700 mb-1.5">Фотография задачи (по желанию)</label>
+                            <input id="contact-photo" type="file" accept="image/*" multiple
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-navy-900 file:text-white file:font-semibold hover:file:bg-navy-800 cursor-pointer">
+                            <p id="contact-photo-name" class="text-xs text-slate-500 mt-1">Можно прикрепить фото места установки, щитка, роутера или техники.</p>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-amberx-500 hover:bg-amberx-400 text-[#0B2B22] font-bold text-sm sm:text-base transition shadow-lg shadow-amberx-500/20 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Отправить заявку</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-[#071C16] text-slate-400 py-8 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+                <div class="flex items-center gap-2.5 text-white font-bold">
+                    <i class="fa-solid fa-bolt text-amberx-500"></i>
+                    <span>ЭлектроМонтаж РА</span>
+                    <span class="text-slate-500 font-normal">| ИП, Республика Абхазия, г. Гал</span>
+                </div>
+                <div>© 2026 Все права защищены.</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== 9. ЗАКРЕПЛЕННАЯ (STICKY) НИЖНЯЯ ПАНЕЛЬ ИТОГОВ ==================== -->
+    <div class="no-print fixed bottom-0 inset-x-0 z-40 abh-pattern text-white border-t border-white/15 shadow-[0_-8px_28px_rgba(15,37,71,0.38)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <!-- Три наглядные суммы -->
+            <div class="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-5">
+                <div>
+                    <div class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-wide">Работы</div>
+                    <div id="bar-works-total" class="text-sm sm:text-lg font-bold text-white tabular-nums">0 ₽</div>
+                </div>
+                <div class="border-l border-white/15 pl-2 sm:pl-5">
+                    <div class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-wide">Расходники</div>
+                    <div id="bar-materials-total" class="text-sm sm:text-lg font-bold text-emerald-300 tabular-nums">0 ₽</div>
+                </div>
+                <div class="border-l border-white/15 pl-2 sm:pl-5">
+                    <div class="text-[10px] sm:text-xs text-amberx-300 uppercase tracking-wide font-semibold">ИТОГО под ключ</div>
+                    <div id="bar-grand-total" class="text-base sm:text-2xl font-black text-amberx-400 tabular-nums leading-tight">0 ₽</div>
+                </div>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="bar-btn-copy" type="button"
+                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">Копировать для WhatsApp</span>
+                    <span class="sm:hidden">WhatsApp</span>
+                </button>
+                <button id="bar-btn-print" type="button"
+                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#0B2B22] text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>PDF</span>
+                </button>
+                <button id="bar-btn-send" type="button"
+                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amberx-500 hover:bg-amberx-400 text-[#0B2B22] text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>В заявку</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЧИСТАЯ ОБЛАСТЬ ПЕЧАТИ / PDF ==================== -->
+    <div id="print-area" class="hidden bg-white text-slate-900 p-2"></div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ СВОЙ РАСХОДНИК ==================== -->
+    <div id="material-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-[#071C16]/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-fade-up">
+            <div class="abh-pattern text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-heading font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-emerald-400"></i>
+                    Добавить свой расходник
+                </h3>
+                <button id="close-material-modal" type="button" class="text-white/70 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="material-form" class="p-6 space-y-4">
+                <div>
+                    <label for="mat-name" class="block text-xs font-semibold text-slate-700 mb-1">Название материала *</label>
+                    <input id="mat-name" type="text" required placeholder="Например: Стабилизатор напряжения 10 кВт"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="mat-unit" class="block text-xs font-semibold text-slate-700 mb-1">Ед. изм. *</label>
+                        <select id="mat-unit" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none">
+                            <option value="шт.">шт.</option>
+                            <option value="м">м</option>
+                            <option value="кг">кг</option>
+                            <option value="уп.">уп.</option>
+                            <option value="рулон">рулон</option>
+                            <option value="компл.">компл.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mat-price" class="block text-xs font-semibold text-slate-700 mb-1">Цена (₽) *</label>
+                        <input id="mat-price" type="number" min="0" step="1" required placeholder="1500"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label for="mat-qty" class="block text-xs font-semibold text-slate-700 mb-1">Количество *</label>
+                    <input id="mat-qty" type="number" min="1" step="1" required value="1"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer">
+                    Добавить в смету
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ЗАКАЗАТЬ ЗАМЕР ==================== -->
+    <div id="measure-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-[#071C16]/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-fade-up">
+            <div class="abh-pattern text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-heading font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-ruler-combined text-amberx-400"></i>
+                    Заказать замер / консультацию
+                </h3>
+                <button id="close-measure-modal" type="button" class="text-white/70 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="measure-form" class="p-6 space-y-4">
+                <p class="text-xs text-slate-600">Оставьте номер телефона — специалист перезвонит и договорится о бесплатном выезде.</p>
+                <div>
+                    <label for="modal-name" class="block text-xs font-semibold text-slate-700 mb-1">Ваше имя *</label>
+                    <input id="modal-name" type="text" required placeholder="Как к вам обращаться"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label for="modal-phone" class="block text-xs font-semibold text-slate-700 mb-1">Телефон / WhatsApp *</label>
+                    <input id="modal-phone" type="tel" required placeholder="+7 (940) ___ - __ - __"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-amberx-500 hover:bg-amberx-400 text-[#0B2B22] font-bold text-sm transition cursor-pointer">
+                    Жду звонка
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ПЛАВАЮЩАЯ КНОПКА WHATSAPP ==================== -->
+    <a href="https://wa.me/79407766779" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"
+        class="no-print fixed bottom-28 sm:bottom-24 right-5 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== ТОСТ-УВЕДОМЛЕНИЕ ==================== -->
+    <div id="site-toast" class="no-print fixed bottom-28 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl abh-pattern text-white text-sm font-medium shadow-2xl border border-white/15 animate-fade-up">
+        <i id="site-toast-icon" class="fa-solid fa-circle-check text-amberx-400"></i>
+        <span id="site-toast-text">Готово</span>
+    </div>
+
+    <!-- ==================== ЛОГИКА ПРИЛОЖЕНИЯ ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'electromontazh_ra_full_v4';
+
+            // ===== 9 КАТЕГОРИЙ РАБОТ =====
+            const WORK_CATEGORIES = [
+                { id: 'cat-1', title: '1. Комплексный монтаж «под ключ»', icon: 'fa-house-signal' },
+                { id: 'cat-2', title: '2. Подготовительные и кабельные работы', icon: 'fa-plug-circle-bolt' },
+                { id: 'cat-3', title: '3. Точки: подрозетники, розетки, выключатели', icon: 'fa-toggle-on' },
+                { id: 'cat-4', title: '4. Электрощиты и автоматика', icon: 'fa-server' },
+                { id: 'cat-5', title: '5. Освещение и бытовые подключения', icon: 'fa-lightbulb' },
+                { id: 'cat-6', title: '6. Ввод и учет электроэнергии', icon: 'fa-bolt-lightning' },
+                { id: 'cat-7', title: '7. Демонтажные работы', icon: 'fa-hammer' },
+                { id: 'cat-8', title: '8. Слаботочка и безопасность', icon: 'fa-video' },
+                { id: 'cat-9', title: '9. Промышленный монтаж и диагностика', icon: 'fa-industry' },
+                { id: 'cat-10', title: '10. Домашний мастер и настройка техники', icon: 'fa-house-laptop' }
+            ];
+
+            // ===== 42 ПОЗИЦИИ РАБОТ (ГАЛ / АБХАЗИЯ) =====
+            const DEFAULT_WORKS = [
+                { id: 'i-1', categoryId: 'cat-1', name: 'Черновой электромонтаж (дом/квартира с нуля)', unit: 'м²', priceGal: 900, priceAbh: 1150, qty: 0 },
+                { id: 'i-2', categoryId: 'cat-1', name: 'Полный цикл (черновой + чистовой монтаж, сборка щита)', unit: 'м²', priceGal: 1200, priceAbh: 1500, qty: 0 },
+
+                { id: 'i-3', categoryId: 'cat-2', name: 'Штробление стен (газоблок / кирпич)', unit: 'пог. м', priceGal: 150, priceAbh: 200, qty: 0 },
+                { id: 'i-4', categoryId: 'cat-2', name: 'Штробление стен (бетон / монолит)', unit: 'пог. м', priceGal: 300, priceAbh: 380, qty: 0 },
+                { id: 'i-5', categoryId: 'cat-2', name: 'Прокладка кабеля открытым способом / в гофре (до 3х2.5)', unit: 'пог. м', priceGal: 70, priceAbh: 100, qty: 0 },
+                { id: 'i-6', categoryId: 'cat-2', name: 'Прокладка силового кабеля (3х4, 3х6, 5х6)', unit: 'пог. м', priceGal: 120, priceAbh: 160, qty: 0 },
+                { id: 'i-7', categoryId: 'cat-2', name: 'Прокладка слаботочного кабеля (UTP, ТВ, камеры)', unit: 'пог. м', priceGal: 60, priceAbh: 85, qty: 0 },
+
+                { id: 'i-8', categoryId: 'cat-3', name: 'Сверление отверстия под подрозетник (кирпич / блок)', unit: 'шт.', priceGal: 200, priceAbh: 260, qty: 0 },
+                { id: 'i-9', categoryId: 'cat-3', name: 'Сверление отверстия под подрозетник (бетон)', unit: 'шт.', priceGal: 350, priceAbh: 450, qty: 0 },
+                { id: 'i-10', categoryId: 'cat-3', name: 'Установка и вмазка подрозетника', unit: 'шт.', priceGal: 100, priceAbh: 130, qty: 0 },
+                { id: 'i-11', categoryId: 'cat-3', name: 'Установка и расключение розетки / выключателя', unit: 'шт.', priceGal: 200, priceAbh: 250, qty: 0 },
+                { id: 'i-12', categoryId: 'cat-3', name: 'Распаечная коробка с расключением (пайка / гильзовка)', unit: 'шт.', priceGal: 500, priceAbh: 650, qty: 0 },
+                { id: 'i-13', categoryId: 'cat-3', name: 'Установка интернет / ТВ-розетки', unit: 'шт.', priceGal: 300, priceAbh: 380, qty: 0 },
+
+                { id: 'i-14', categoryId: 'cat-4', name: 'Врезка / монтаж встраиваемого щита', unit: 'шт.', priceGal: 2500, priceAbh: 3500, qty: 0 },
+                { id: 'i-15', categoryId: 'cat-4', name: 'Сборка и расключение щита (12–24 модуля)', unit: 'шт.', priceGal: 6000, priceAbh: 8000, qty: 0 },
+                { id: 'i-16', categoryId: 'cat-4', name: 'Сборка и расключение щита (36–54 модуля, 2 этажа)', unit: 'шт.', priceGal: 12000, priceAbh: 16000, qty: 0 },
+                { id: 'i-17', categoryId: 'cat-4', name: 'Установка однополюсного автомата', unit: 'шт.', priceGal: 250, priceAbh: 320, qty: 0 },
+                { id: 'i-18', categoryId: 'cat-4', name: 'Установка УЗО / дифавтомата / реле напряжения', unit: 'шт.', priceGal: 450, priceAbh: 600, qty: 0 },
+
+                { id: 'i-19', categoryId: 'cat-5', name: 'Монтаж точечного светильника (спота)', unit: 'шт.', priceGal: 250, priceAbh: 350, qty: 0 },
+                { id: 'i-20', categoryId: 'cat-5', name: 'Сборка и навес люстры', unit: 'шт.', priceGal: 1000, priceAbh: 1400, qty: 0 },
+                { id: 'i-21', categoryId: 'cat-5', name: 'Монтаж светодиодной ленты с блоком питания', unit: 'пог. м', priceGal: 350, priceAbh: 450, qty: 0 },
+                { id: 'i-22', categoryId: 'cat-5', name: 'Подключение варочной панели / духовки / бойлера', unit: 'шт.', priceGal: 1500, priceAbh: 2000, qty: 0 },
+                { id: 'i-23', categoryId: 'cat-5', name: 'Установка бра / настенного светильника', unit: 'шт.', priceGal: 400, priceAbh: 550, qty: 0 },
+
+                { id: 'i-24', categoryId: 'cat-6', name: 'Монтаж вводного кабеля СИП со столба', unit: 'пог. м', priceGal: 250, priceAbh: 330, qty: 0 },
+                { id: 'i-25', categoryId: 'cat-6', name: 'Установка 1-фазного электросчетчика', unit: 'шт.', priceGal: 1200, priceAbh: 1700, qty: 0 },
+                { id: 'i-26', categoryId: 'cat-6', name: 'Установка 3-фазного электросчетчика', unit: 'шт.', priceGal: 2000, priceAbh: 2800, qty: 0 },
+                { id: 'i-27', categoryId: 'cat-6', name: 'Устройство контура заземления (под ключ)', unit: 'компл.', priceGal: 8000, priceAbh: 11000, qty: 0 },
+                { id: 'i-28', categoryId: 'cat-6', name: 'Перенос / замена вводного автомата', unit: 'шт.', priceGal: 500, priceAbh: 700, qty: 0 },
+
+                { id: 'i-29', categoryId: 'cat-7', name: 'Демонтаж старой электропроводки', unit: 'пог. м', priceGal: 40, priceAbh: 60, qty: 0 },
+                { id: 'i-30', categoryId: 'cat-7', name: 'Демонтаж старой розетки / выключателя', unit: 'шт.', priceGal: 50, priceAbh: 80, qty: 0 },
+                { id: 'i-31', categoryId: 'cat-7', name: 'Демонтаж светильника / люстры', unit: 'шт.', priceGal: 200, priceAbh: 300, qty: 0 },
+                { id: 'i-32', categoryId: 'cat-7', name: 'Демонтаж старого электрощита', unit: 'шт.', priceGal: 800, priceAbh: 1100, qty: 0 },
+
+                { id: 'i-33', categoryId: 'cat-8', name: 'Монтаж камеры видеонаблюдения (установка, подключение)', unit: 'шт.', priceGal: 1500, priceAbh: 2000, qty: 0 },
+                { id: 'i-34', categoryId: 'cat-8', name: 'Настройка видеорегистратора / видеодомофона', unit: 'компл.', priceGal: 2500, priceAbh: 3500, qty: 0 },
+                { id: 'i-35', categoryId: 'cat-8', name: 'Монтаж пожарного / охранного датчика', unit: 'шт.', priceGal: 400, priceAbh: 550, qty: 0 },
+                { id: 'i-36', categoryId: 'cat-8', name: 'Прокладка кабель-канала / короба', unit: 'пог. м', priceGal: 100, priceAbh: 140, qty: 0 },
+
+                { id: 'i-37', categoryId: 'cat-9', name: 'Монтаж металлического лотка', unit: 'пог. м', priceGal: 200, priceAbh: 280, qty: 0 },
+                { id: 'i-38', categoryId: 'cat-9', name: 'Опрессовка силовых наконечников (гильзовка)', unit: 'шт.', priceGal: 150, priceAbh: 200, qty: 0 },
+                { id: 'i-39', categoryId: 'cat-9', name: 'Замер сопротивления изоляции / проверка заземления', unit: 'объект', priceGal: 3500, priceAbh: 4800, qty: 0 },
+                { id: 'i-40', categoryId: 'cat-9', name: 'Работы на высоте (выше 3 м, надбавка)', unit: 'час', priceGal: 1000, priceAbh: 1400, qty: 0 },
+                { id: 'i-41', categoryId: 'cat-9', name: 'Выезд и диагностика неисправности (по городу)', unit: 'выезд', priceGal: 500, priceAbh: 800, qty: 0 },
+                { id: 'i-42', categoryId: 'cat-9', name: 'Мелкий ремонт группы / замена автомата', unit: 'шт.', priceGal: 400, priceAbh: 600, qty: 0 },
+                { id: 'i-43', categoryId: 'cat-9', name: 'Выезд мастера (оплата за выезд по направлению / объекту)', unit: 'выезд', priceGal: 1000, priceAbh: 2500, qty: 0 },
+
+                { id: 'i-44', categoryId: 'cat-10', name: 'Настройка Wi-Fi роутера и домашней сети', unit: 'шт.', priceGal: 800, priceAbh: 1100, qty: 0 },
+                { id: 'i-45', categoryId: 'cat-10', name: 'Подключение и запуск стиральной машины', unit: 'шт.', priceGal: 1500, priceAbh: 2000, qty: 0 },
+                { id: 'i-46', categoryId: 'cat-10', name: 'Подключение и проверка плиты / печки', unit: 'шт.', priceGal: 1500, priceAbh: 2000, qty: 0 },
+                { id: 'i-47', categoryId: 'cat-10', name: 'Мелкий ремонт и проверка бытовой техники', unit: 'шт.', priceGal: 1200, priceAbh: 1600, qty: 0 },
+                { id: 'i-48', categoryId: 'cat-10', name: 'Подключение и настройка ТВ и приставок', unit: 'шт.', priceGal: 1500, priceAbh: 2000, qty: 0 },
+                { id: 'i-49', categoryId: 'cat-10', name: 'Настройка Smart TV, приставок и каналов', unit: 'шт.', priceGal: 700, priceAbh: 1000, qty: 0 },
+                { id: 'i-50', categoryId: 'cat-10', name: 'Навеска ТВ на кронштейн, полок и карнизов', unit: 'шт.', priceGal: 1000, priceAbh: 1400, qty: 0 },
+                { id: 'i-51', categoryId: 'cat-10', name: 'Мелкий бытовой ремонт по фото/заявке', unit: 'задача', priceGal: 900, priceAbh: 1300, qty: 0 }
+            ];
+
+            // ===== 28 РАСХОДНЫХ МАТЕРИАЛОВ (OZON / РФ) =====
+            const DEFAULT_MATERIALS = [
+                { id: 'm-vvg325', name: 'Кабель ВВГнг-LS 3х2.5 (ГОСТ)', unit: 'м', price: 115, qty: 0, manual: false },
+                { id: 'm-vvg315', name: 'Кабель ВВГнг-LS 3х1.5 (ГОСТ)', unit: 'м', price: 75, qty: 0, manual: false },
+                { id: 'm-vvg-pwr', name: 'Кабель ВВГнг-LS 3х4 / 3х6 (силовой)', unit: 'м', price: 230, qty: 0, manual: false },
+                { id: 'm-sip', name: 'Кабель СИП 4х16 (вводной)', unit: 'м', price: 185, qty: 0, manual: false },
+                { id: 'm-utp', name: 'Кабель витая пара UTP Cat5e (медь)', unit: 'м', price: 42, qty: 0, manual: false },
+                { id: 'm-gofra', name: 'Гофра ПНД/ПВХ 20 мм с зондом', unit: 'м', price: 24, qty: 0, manual: false },
+                { id: 'm-klipsa', name: 'Клипса/крепеж для гофры + дюбель-гвоздь 6х40', unit: 'шт.', price: 6, qty: 0, manual: false },
+                { id: 'm-podroz', name: 'Подрозетник (установочная коробка 68х45)', unit: 'шт.', price: 35, qty: 0, manual: false },
+                { id: 'm-raspbox', name: 'Распаечная коробка наружная/скрытая IP54', unit: 'шт.', price: 85, qty: 0, manual: false },
+                { id: 'm-gips', name: 'Гипс строительный (алебастр) / штукатурка', unit: 'кг', price: 35, qty: 0, manual: false },
+                { id: 'm-wago', name: 'Клеммы Wago 221 / гильзы ГМЛ', unit: 'шт.', price: 40, qty: 0, manual: false },
+                { id: 'm-tape', name: 'Изолента ПВХ (3M/IEK) и термоусадка', unit: 'рулон', price: 110, qty: 0, manual: false },
+                { id: 'm-ties', name: 'Стяжки кабельные нейлоновые (упаковка 100 шт.)', unit: 'уп.', price: 160, qty: 0, manual: false },
+                { id: 'm-nshvi', name: 'Наконечники НШВИ (комплект для щита)', unit: 'компл.', price: 350, qty: 0, manual: false },
+                { id: 'm-box24', name: 'Щит распределительный встр./нав. 12–24 мод.', unit: 'шт.', price: 2200, qty: 0, manual: false },
+                { id: 'm-box54', name: 'Щит распределительный 36–54 мод.', unit: 'шт.', price: 4800, qty: 0, manual: false },
+                { id: 'm-avt1p', name: 'Автоматический выключатель 1P (ABB/IEK/Schneider)', unit: 'шт.', price: 280, qty: 0, manual: false },
+                { id: 'm-uzo', name: 'УЗО / дифавтомат / реле напряжения', unit: 'шт.', price: 1850, qty: 0, manual: false },
+                { id: 'm-busbar', name: 'Шина нулевая / гребенка (набор для щита)', unit: 'компл.', price: 450, qty: 0, manual: false },
+                { id: 'm-meter3', name: 'Счетчик электроэнергии 3-фазный', unit: 'шт.', price: 3600, qty: 0, manual: false },
+                { id: 'm-ground', name: 'Контур заземления (комплект штырей/полоса)', unit: 'компл.', price: 6500, qty: 0, manual: false },
+                { id: 'm-toolcons', name: 'Расходники на инструмент (алмазный диск, бур, коронка)', unit: 'компл.', price: 450, qty: 0, manual: false },
+                { id: 'm-socket', name: 'Розетка / выключатель (механизм + рамка)', unit: 'шт.', price: 260, qty: 0, manual: false },
+                { id: 'm-spot', name: 'Светильник точечный (спот) с лампой', unit: 'шт.', price: 380, qty: 0, manual: false },
+                { id: 'm-led', name: 'Лента светодиодная + блок питания + профиль', unit: 'м', price: 480, qty: 0, manual: false },
+                { id: 'm-cam', name: 'Камера видеонаблюдения (уличная/купольная) + разъемы', unit: 'шт.', price: 2900, qty: 0, manual: false },
+                { id: 'm-sensor', name: 'Пожарный / охранный датчик', unit: 'шт.', price: 650, qty: 0, manual: false },
+                { id: 'm-tray', name: 'Кабель-канал / перфорированный лоток', unit: 'м', price: 140, qty: 0, manual: false }
+            ];
+
+            // Пример 2-этажного дома (~160 м²) = ~197 550 ₽ работа в тарифе Гал
+            const EXAMPLE_HOUSE_QTYS = {
+                'i-3': 160, 'i-5': 680, 'i-6': 60, 'i-7': 100,
+                'i-8': 70, 'i-10': 70, 'i-11': 70, 'i-12': 24, 'i-13': 6,
+                'i-14': 2, 'i-15': 1, 'i-16': 1, 'i-17': 24, 'i-18': 6,
+                'i-19': 30, 'i-20': 4, 'i-21': 15,
+                'i-24': 20, 'i-26': 1, 'i-27': 1, 'i-28': 1
+            };
+
+            let state = {
+                tariff: 'gal', // 'gal' | 'abh'
+                activeTab: 'works', // 'works' | 'materials'
+                includeUsn: false,
+                includeDelivery: false,
+                deliveryPercent: 10,
+                autoMaterials: true,
+                worksSearch: '',
+                worksSelectedOnly: false,
+                materialsSelectedOnly: false,
+                collapsedCats: {},
+                works: JSON.parse(JSON.stringify(DEFAULT_WORKS)),
+                materials: JSON.parse(JSON.stringify(DEFAULT_MATERIALS))
+            };
+
+            const fmt = (n) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0)) + ' ₽';
+            const getWorkPrice = (w) => Number(state.tariff === 'abh' ? w.priceAbh : w.priceGal) || 0;
+            const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+            let toastTimer = null;
+            function showToast(msg, isError = false) {
+                const el = document.getElementById('site-toast');
+                const icon = document.getElementById('site-toast-icon');
+                document.getElementById('site-toast-text').textContent = msg;
+                icon.className = isError ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-amberx-400';
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }, 2800);
+            }
+
+            function saveState() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') return;
+                    state.tariff = parsed.tariff === 'abh' ? 'abh' : 'gal';
+                    state.activeTab = ['works', 'home', 'materials'].includes(parsed.activeTab) ? parsed.activeTab : 'works';
+                    state.includeUsn = !!parsed.includeUsn;
+                    state.includeDelivery = !!parsed.includeDelivery;
+                    state.deliveryPercent = Number.isFinite(Number(parsed.deliveryPercent)) ? Number(parsed.deliveryPercent) : 10;
+                    state.autoMaterials = parsed.autoMaterials !== false;
+                    state.worksSearch = String(parsed.worksSearch || '');
+                    state.worksSelectedOnly = !!parsed.worksSelectedOnly;
+                    state.materialsSelectedOnly = !!parsed.materialsSelectedOnly;
+                    state.collapsedCats = (parsed.collapsedCats && typeof parsed.collapsedCats === 'object') ? parsed.collapsedCats : {};
+                    if (Array.isArray(parsed.works) && parsed.works.length) {
+                        const map = new Map(parsed.works.map(w => [w.id, w]));
+                        state.works = DEFAULT_WORKS.map(dw => {
+                            const pw = map.get(dw.id);
+                            return pw ? { ...dw, qty: Math.max(0, Number(pw.qty) || 0), priceGal: Number(pw.priceGal) || dw.priceGal, priceAbh: Number(pw.priceAbh) || dw.priceAbh } : { ...dw };
+                        });
+                    }
+                    if (Array.isArray(parsed.materials) && parsed.materials.length) {
+                        const map = new Map(parsed.materials.map(m => [m.id, m]));
+                        const merged = DEFAULT_MATERIALS.map(dm => {
+                            const pm = map.get(dm.id);
+                            return pm ? { ...dm, qty: Math.max(0, Number(pm.qty) || 0), price: Number(pm.price) || dm.price, manual: !!pm.manual } : { ...dm };
+                        });
+                        const customs = parsed.materials.filter(m => m && m.isCustom);
+                        state.materials = merged.concat(customs);
+                    }
+                } catch (e) {}
+            }
+
+            // ===== АВТОМАТИЧЕСКИЙ РАСЧЕТ РАСХОДНЫХ МАТЕРИАЛОВ ПО РАБОТАМ =====
+            function computeAutoMaterialMap() {
+                const map = {};
+                const add = (id, qty) => { if (qty > 0) map[id] = (map[id] || 0) + qty; };
+                const wQty = (id) => Number((state.works.find(w => w.id === id) || {}).qty) || 0;
+
+                // Комплексный монтаж по м²
+                const m2 = wQty('i-1') + wQty('i-2');
+                if (m2 > 0) {
+                    add('m-vvg325', Math.ceil(m2 * 3));
+                    add('m-vvg315', Math.ceil(m2 * 2));
+                    add('m-gofra', Math.ceil(m2 * 5));
+                    add('m-klipsa', Math.ceil(m2 * 10));
+                    add('m-podroz', Math.ceil(m2 * 0.45));
+                    add('m-raspbox', Math.ceil(m2 * 0.15));
+                    add('m-toolcons', Math.max(1, Math.ceil(m2 / 80)));
+                }
+
+                // Штробление и бурение (износ инструмента)
+                const stroba = wQty('i-3') + wQty('i-4');
+                if (stroba > 0) add('m-toolcons', Math.max(1, Math.ceil(stroba / 60)));
+
+                // Кабель до 3х2.5 (70% розетки 3х2.5, 30% свет 3х1.5)
+                const cab25 = wQty('i-5');
+                if (cab25 > 0) {
+                    add('m-vvg325', Math.ceil(cab25 * 0.7));
+                    add('m-vvg315', Math.ceil(cab25 * 0.3));
+                    add('m-gofra', cab25);
+                    add('m-klipsa', cab25 * 2);
+                }
+
+                // Силовой кабель
+                const cabPwr = wQty('i-6');
+                if (cabPwr > 0) {
+                    add('m-vvg-pwr', cabPwr);
+                    add('m-gofra', cabPwr);
+                    add('m-klipsa', cabPwr * 2);
+                }
+
+                // Слаботочный кабель
+                const cabUtp = wQty('i-7');
+                if (cabUtp > 0) {
+                    add('m-utp', cabUtp);
+                    add('m-klipsa', cabUtp * 2);
+                }
+
+                // Сверление / подрозетники
+                const drill = wQty('i-8') + wQty('i-9');
+                if (drill > 0) add('m-toolcons', Math.max(1, Math.ceil(drill / 40)));
+
+                const podroz = wQty('i-10');
+                if (podroz > 0) {
+                    add('m-podroz', podroz);
+                    add('m-gips', Math.ceil(podroz * 0.2));
+                }
+
+                // Розетки / выключатели
+                add('m-socket', wQty('i-11'));
+
+                // Распаечные коробки
+                const rasp = wQty('i-12');
+                if (rasp > 0) {
+                    add('m-raspbox', rasp);
+                    add('m-wago', rasp * 4);
+                    add('m-tape', Math.max(1, Math.ceil(rasp / 10)));
+                }
+
+                // Щиты и автоматика
+                const s24 = wQty('i-15');
+                const s54 = wQty('i-16');
+                if (s24 > 0) {
+                    add('m-box24', s24);
+                    add('m-busbar', s24);
+                    add('m-nshvi', s24);
+                    add('m-ties', s24);
+                }
+                if (s54 > 0) {
+                    add('m-box54', s54);
+                    add('m-busbar', s54 * 2);
+                    add('m-nshvi', s54 * 2);
+                    add('m-ties', s54 * 2);
+                }
+                add('m-avt1p', wQty('i-17'));
+                add('m-uzo', wQty('i-18'));
+
+                // Освещение
+                add('m-spot', wQty('i-19'));
+                add('m-led', wQty('i-21'));
+
+                // Ввод и учет
+                add('m-sip', wQty('i-24'));
+                add('m-meter3', wQty('i-26'));
+                add('m-ground', wQty('i-27'));
+
+                // Слаботочка и камеры
+                add('m-cam', wQty('i-33'));
+                add('m-sensor', wQty('i-35'));
+                add('m-tray', wQty('i-36') + wQty('i-37'));
+
+                return map;
+            }
+
+            function syncAutoMaterials(forceOverwriteManual = false) {
+                if (!state.autoMaterials && !forceOverwriteManual) return;
+                const map = computeAutoMaterialMap();
+                state.materials.forEach(mat => {
+                    if (mat.isCustom) return;
+                    if (mat.manual && !forceOverwriteManual) return;
+                    mat.qty = map[mat.id] || 0;
+                    if (forceOverwriteManual) mat.manual = false;
+                });
+            }
+
+            // ===== ИТОГОВЫЕ СУММЫ =====
+            function getTotals() {
+                const selWorks = state.works.filter(w => w.qty > 0);
+                const worksSub = selWorks.reduce((s, w) => s + getWorkPrice(w) * w.qty, 0);
+                const usnAmount = state.includeUsn ? Math.round(worksSub * 0.06) : 0;
+                const worksTotal = worksSub + usnAmount;
+
+                const selMats = state.materials.filter(m => m.qty > 0);
+                const matsSub = selMats.reduce((s, m) => s + (Number(m.price) || 0) * m.qty, 0);
+                const deliveryAmount = state.includeDelivery ? Math.round(matsSub * (Number(state.deliveryPercent) || 0) / 100) : 0;
+                const matsTotal = matsSub + deliveryAmount;
+
+                return {
+                    selWorks, worksSub, usnAmount, worksTotal,
+                    selMats, matsSub, deliveryAmount, matsTotal,
+                    grandTotal: worksTotal + matsTotal
+                };
+            }
+
+            function updateSummaryBar() {
+                const t = getTotals();
+                const elecCount = t.selWorks.filter(w => w.categoryId !== 'cat-10').length;
+                const homeCount = t.selWorks.filter(w => w.categoryId === 'cat-10').length;
+                document.getElementById('tab-badge-works').textContent = elecCount;
+                document.getElementById('tab-badge-home').textContent = homeCount;
+                document.getElementById('tab-badge-materials').textContent = t.selMats.length;
+                document.getElementById('bar-works-total').textContent = fmt(t.worksTotal);
+                document.getElementById('bar-materials-total').textContent = fmt(t.matsTotal);
+                document.getElementById('bar-grand-total').textContent = fmt(t.grandTotal);
+            }
+
+            // ===== UI ТАРИФОВ И ВКЛАДОК =====
+            function updateTariffUI() {
+                const active = ['bg-white', 'text-[#0B2B22]', 'border-white', 'shadow-lg'];
+                const inactive = ['bg-navy-800/60', 'text-white', 'border-white/15', 'hover:bg-navy-800'];
+                const apply = (id, isAct) => {
+                    const btn = document.getElementById(id);
+                    btn.classList.remove(...active, ...inactive);
+                    btn.classList.add(...(isAct ? active : inactive));
+                    const icon = btn.querySelector('.tariff-icon');
+                    const check = btn.querySelector('.tariff-check');
+                    if (isAct) {
+                        icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg tariff-icon bg-navy-900 text-amberx-400';
+                        check.classList.remove('hidden');
+                    } else {
+                        icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg tariff-icon bg-white/10 text-white';
+                        check.classList.add('hidden');
+                    }
+                };
+                apply('tariff-btn-gal', state.tariff === 'gal');
+                apply('tariff-btn-abh', state.tariff === 'abh');
+            }
+
+            function updateTabUI() {
+                const wBtn = document.getElementById('tab-btn-works');
+                const hBtn = document.getElementById('tab-btn-home');
+                const mBtn = document.getElementById('tab-btn-materials');
+                const wPanel = document.getElementById('tab-panel-works');
+                const hPanel = document.getElementById('tab-panel-home');
+                const mPanel = document.getElementById('tab-panel-materials');
+                const wBadge = document.getElementById('tab-badge-works');
+                const hBadge = document.getElementById('tab-badge-home');
+                const mBadge = document.getElementById('tab-badge-materials');
+
+                const act = ['abh-pattern', 'text-white', 'border-[#0B2B22]', 'shadow-md'];
+                const inact = ['bg-[#F7F4EC]', 'text-[#0B2B22]', 'border-slate-200', 'hover:bg-amberx-500/15'];
+
+                [wBtn, hBtn, mBtn].forEach(b => { b.classList.remove(...act); b.classList.add(...inact); });
+                [wPanel, hPanel, mPanel].forEach(p => p.classList.add('hidden'));
+                [wBadge, hBadge, mBadge].forEach(bg => { bg.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-slate-300 text-slate-800'; });
+
+                [wPanel, hPanel, mPanel].forEach(p => { if (p) { p.classList.add('hidden'); p.style.setProperty('display', 'none', 'important'); } });
+                if (state.activeTab === 'home') {
+                    hBtn.classList.remove(...inact); hBtn.classList.add(...act);
+                    hBadge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-amberx-500 text-[#0B2B22]';
+                    hPanel.classList.remove('hidden');
+                    hPanel.style.setProperty('display', 'block', 'important');
+                } else if (state.activeTab === 'materials') {
+                    mBtn.classList.remove(...inact); mBtn.classList.add(...act);
+                    mBadge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white';
+                    mPanel.classList.remove('hidden');
+                    mPanel.style.setProperty('display', 'block', 'important');
+                } else {
+                    wBtn.classList.remove(...inact); wBtn.classList.add(...act);
+                    wBadge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-amberx-500 text-[#0B2B22]';
+                    wPanel.classList.remove('hidden');
+                    wPanel.style.setProperty('display', 'block', 'important');
+                }
+            }
+
+            // ===== РЕНДЕР ВКЛАДКИ 1: РАБОТЫ =====
+            function renderWorks() {
+                const container = document.getElementById('works-container');
+                const q = state.worksSearch.trim().toLowerCase();
+                let html = '';
+
+                WORK_CATEGORIES.filter(c => c.id !== 'cat-10').forEach(cat => {
+                    const items = state.works.filter(w => {
+                        if (w.categoryId !== cat.id) return false;
+                        if (state.worksSelectedOnly && w.qty <= 0) return false;
+                        if (q && !w.name.toLowerCase().includes(q)) return false;
+                        return true;
+                    });
+                    if (!items.length) return;
+
+                    const catSum = items.reduce((s, w) => s + getWorkPrice(w) * w.qty, 0);
+                    const catSel = items.filter(w => w.qty > 0).length;
+                    const collapsed = !!state.collapsedCats[cat.id];
+
+                    html += `
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <button type="button" data-toggle-cat="${cat.id}"
+                                class="w-full px-4 sm:px-5 py-3.5 bg-[#F7F4EC] hover:bg-slate-200/70 border-b ${collapsed ? 'border-transparent' : 'border-slate-200'} flex items-center justify-between gap-3 text-left transition cursor-pointer">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="w-8 h-8 rounded-xl bg-navy-900 text-amberx-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid ${cat.icon} text-sm"></i>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-[#0B2B22] text-sm sm:text-base truncate">${esc(cat.title)}</div>
+                                        <div class="text-xs ${catSel > 0 ? 'text-[#144738] font-semibold' : 'text-slate-500'}">
+                                            ${catSel > 0 ? `Выбрано: ${catSel} поз. на ${fmt(catSum)}` : `${items.length} поз.`}
+                                        </div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-${collapsed ? 'down' : 'up'} text-slate-400 text-sm"></i>
+                            </button>
+                            <div class="${collapsed ? 'hidden' : 'divide-y divide-slate-100'}">
+                                ${items.map(w => {
+                                    const price = getWorkPrice(w);
+                                    const sum = price * w.qty;
+                                    const sel = w.qty > 0;
+                                    return `
+                                        <div class="p-3.5 sm:px-5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${sel ? 'bg-amberx-500/10' : 'hover:bg-slate-50'}">
+                                            <div class="flex-1 min-w-0">
+                                                <div class="text-sm ${sel ? 'font-bold text-[#0B2B22]' : 'font-medium text-slate-800'}">${esc(w.name)}</div>
+                                                <div class="text-xs text-slate-500">Ед. изм.: ${esc(w.unit)}</div>
+                                            </div>
+                                            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-2.5 shrink-0">
+                                                <div class="flex items-center gap-1">
+                                                    <input type="number" min="0" step="10" value="${price}" data-work-price="${w.id}"
+                                                        class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-right text-xs sm:text-sm font-semibold text-slate-800 tabular-nums focus:outline-none">
+                                                    <span class="text-xs text-slate-400">₽</span>
+                                                </div>
+                                                <div class="flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden">
+                                                    <button type="button" data-work-dec="${w.id}" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-minus text-xs"></i></button>
+                                                    <input type="number" min="0" step="1" value="${w.qty}" data-work-qty="${w.id}"
+                                                        class="w-12 h-8 text-center text-sm font-bold ${sel ? 'text-[#0B2B22] bg-amberx-500/15' : 'text-slate-700'} focus:outline-none tabular-nums">
+                                                    <button type="button" data-work-inc="${w.id}" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-plus text-xs"></i></button>
+                                                </div>
+                                                <div data-work-sum="${w.id}" class="min-w-[86px] text-right font-bold text-sm tabular-nums ${sel ? 'text-[#0B2B22]' : 'text-slate-400'}">${fmt(sum)}</div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html || `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Ничего не найдено</div>`;
+                updateSummaryBar();
+            }
+
+            function renderHomeWorks() {
+                const container = document.getElementById('home-works-container');
+                const items = state.works.filter(w => w.categoryId === 'cat-10');
+                const sum = items.reduce((s, w) => s + getWorkPrice(w) * w.qty, 0);
+                const selCount = items.filter(w => w.qty > 0).length;
+
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-4 sm:px-5 py-3.5 bg-[#F7F4EC] border-b border-slate-200 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl abh-pattern text-amberx-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-house-laptop text-sm"></i>
+                                </span>
+                                <div>
+                                    <div class="font-bold text-[#0B2B22] text-sm sm:text-base">Апсны Амастер — все бытовые и технические работы</div>
+                                    <div class="text-xs text-slate-600">${selCount > 0 ? `Выбрано: ${selCount} поз. на ${fmt(sum)}` : `${items.length} поз.`}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            ${items.map(w => {
+                                const price = getWorkPrice(w);
+                                const rowSum = price * w.qty;
+                                const sel = w.qty > 0;
+                                return `
+                                    <div class="p-3.5 sm:px-5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${sel ? 'bg-amberx-500/10' : 'hover:bg-slate-50'}">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="text-sm ${sel ? 'font-bold text-[#0B2B22]' : 'font-medium text-slate-800'}">${esc(w.name)}</div>
+                                            <div class="text-xs text-slate-500">Ед. изм.: ${esc(w.unit)}</div>
+                                        </div>
+                                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-2.5 shrink-0">
+                                            <div class="flex items-center gap-1">
+                                                <input type="number" min="0" step="10" value="${price}" data-work-price="${w.id}"
+                                                    class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-right text-xs sm:text-sm font-semibold text-slate-800 tabular-nums focus:outline-none">
+                                                <span class="text-xs text-slate-400">₽</span>
+                                            </div>
+                                            <div class="flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden">
+                                                <button type="button" data-work-dec="${w.id}" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-minus text-xs"></i></button>
+                                                <input type="number" min="0" step="1" value="${w.qty}" data-work-qty="${w.id}"
+                                                    class="w-12 h-8 text-center text-sm font-bold ${sel ? 'text-[#0B2B22] bg-amberx-500/15' : 'text-slate-700'} focus:outline-none tabular-nums">
+                                                <button type="button" data-work-inc="${w.id}" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-plus text-xs"></i></button>
+                                            </div>
+                                            <div data-work-sum="${w.id}" class="min-w-[86px] text-right font-bold text-sm tabular-nums ${sel ? 'text-[#0B2B22]' : 'text-slate-400'}">${fmt(rowSum)}</div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                updateSummaryBar();
+            }
+
+            // ===== РЕНДЕР ВКЛАДКИ 2: РАСХОДНЫЕ МАТЕРИАЛЫ (OZON / РФ) =====
+            function renderMaterials() {
+                const container = document.getElementById('materials-container');
+                const items = state.materials.filter(m => !state.materialsSelectedOnly || m.qty > 0);
+                if (!items.length) {
+                    container.innerHTML = `<div class="p-8 text-center text-slate-500 text-sm">Пока нет выбранных материалов. Выберите работы во вкладке 1 — они появятся здесь автоматически!</div>`;
+                    updateSummaryBar();
+                    return;
+                }
+
+                container.innerHTML = items.map(m => {
+                    const sum = (Number(m.price) || 0) * m.qty;
+                    const sel = m.qty > 0;
+                    return `
+                        <div class="p-3.5 md:px-5 md:py-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-center ${sel ? 'bg-emerald-50/60' : 'hover:bg-slate-50'}">
+                            <div class="md:col-span-5 flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-sm ${sel ? 'font-bold text-[#0B2B22]' : 'font-medium text-slate-700'} leading-snug">
+                                        ${esc(m.name)}
+                                        ${m.manual ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amberx-500/20 text-amberx-600 text-[10px] font-bold uppercase">вручную</span>` : ''}
+                                        ${m.isCustom ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 text-[10px] font-bold uppercase">свой</span>` : ''}
+                                    </div>
+                                    <div class="text-xs text-slate-500">Ед. изм.: ${esc(m.unit)}</div>
+                                </div>
+                                ${m.isCustom ? `<button type="button" data-mat-del="${m.id}" class="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>` : ''}
+                            </div>
+
+                            <div class="md:col-span-2 flex items-center md:justify-center gap-1">
+                                <span class="md:hidden text-xs text-slate-500 mr-auto">Цена:</span>
+                                <input type="number" min="0" step="1" value="${m.price}" data-mat-price="${m.id}"
+                                    class="w-24 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-right text-xs sm:text-sm font-semibold tabular-nums focus:outline-none">
+                                <span class="text-xs text-slate-400">₽</span>
+                            </div>
+
+                            <div class="md:col-span-3 flex items-center md:justify-center">
+                                <span class="md:hidden text-xs text-slate-500 mr-auto">Кол-во:</span>
+                                <div class="flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden">
+                                    <button type="button" data-mat-dec="${m.id}" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-minus text-xs"></i></button>
+                                    <input type="number" min="0" step="1" value="${m.qty}" data-mat-qty="${m.id}"
+                                        class="w-14 h-8 text-center text-sm font-bold ${sel ? 'text-emerald-800 bg-emerald-50' : 'text-slate-700'} focus:outline-none tabular-nums">
+                                    <button type="button" data-mat-inc="${m.id}" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-plus text-xs"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2 flex items-center justify-between md:justify-end">
+                                <span class="md:hidden text-xs text-slate-500">Сумма:</span>
+                                <span data-mat-sum="${m.id}" class="font-bold text-sm tabular-nums ${sel ? 'text-emerald-800' : 'text-slate-400'}">${fmt(sum)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                updateSummaryBar();
+            }
+
+            // ===== ФОРМИРОВАНИЕ ТЕКСТА ДЛЯ WHATSAPP / TELEGRAM И ЗАЯВКИ =====
+            function buildFullEstimateText() {
+                const t = getTotals();
+                const tName = state.tariff === 'gal' ? 'г. Гал (-15–20%)' : 'Вся Абхазия (Сухум / Гагра)';
+                const lines = [`⚡ *СМЕТА «ЭЛЕКТРОМОНТАЖ РА»*`, `Тариф на работы: ${tName}`];
+                if (t.selWorks.length > 0) {
+                    lines.push('', '*1. РАБОТЫ:*');
+                    t.selWorks.forEach((w, i) => {
+                        const p = getWorkPrice(w);
+                        lines.push(`${i + 1}. ${w.name} — ${w.qty} ${w.unit} × ${fmt(p)} = ${fmt(p * w.qty)}`);
+                    });
+                    if (state.includeUsn) lines.push(`Налог УСН (+6%): ${fmt(t.usnAmount)}`);
+                    lines.push(`*Итого за работы: ${fmt(t.worksTotal)}*`);
+                }
+                if (t.selMats.length > 0) {
+                    lines.push('', '*2. РАСХОДНЫЕ МАТЕРИАЛЫ (закуп РФ):*');
+                    t.selMats.forEach((m, i) => {
+                        lines.push(`${i + 1}. ${m.name} — ${m.qty} ${m.unit} × ${fmt(m.price)} = ${fmt(m.price * m.qty)}`);
+                    });
+                    if (state.includeDelivery) lines.push(`Доставка/логистика из РФ (+${state.deliveryPercent}%): ${fmt(t.deliveryAmount)}`);
+                    lines.push(`*Итого за материалы: ${fmt(t.matsTotal)}*`);
+                }
+                lines.push('', `*ИТОГО ПОД КЛЮЧ: ${fmt(t.grandTotal)}*`);
+                return lines.join('\n');
+            }
+
+            // ===== ПЕЧАТЬ / PDF =====
+            function printEstimate() {
+                const t = getTotals();
+                if (!t.selWorks.length && !t.selMats.length) {
+                    showToast('Сначала выберите работы или материалы', true);
+                    return;
+                }
+                const tName = state.tariff === 'gal' ? 'г. Гал' : 'Вся Абхазия (Сухум / Гагра)';
+                const dateStr = new Date().toLocaleDateString('ru-RU');
+
+                const worksRows = t.selWorks.map((w, i) => `
+                    <tr class="border-b border-slate-200 text-xs">
+                        <td class="py-1.5 px-2 text-center">${i + 1}</td>
+                        <td class="py-1.5 px-2">${esc(w.name)}</td>
+                        <td class="py-1.5 px-2 text-center">${w.qty} ${esc(w.unit)}</td>
+                        <td class="py-1.5 px-2 text-right tabular-nums">${fmt(getWorkPrice(w))}</td>
+                        <td class="py-1.5 px-2 text-right font-bold tabular-nums">${fmt(getWorkPrice(w) * w.qty)}</td>
+                    </tr>`).join('');
+
+                const matRows = t.selMats.map((m, i) => `
+                    <tr class="border-b border-slate-200 text-xs">
+                        <td class="py-1.5 px-2 text-center">${i + 1}</td>
+                        <td class="py-1.5 px-2">${esc(m.name)}</td>
+                        <td class="py-1.5 px-2 text-center">${m.qty} ${esc(m.unit)}</td>
+                        <td class="py-1.5 px-2 text-right tabular-nums">${fmt(m.price)}</td>
+                        <td class="py-1.5 px-2 text-right font-bold tabular-nums">${fmt(m.price * m.qty)}</td>
+                    </tr>`).join('');
+
+                document.getElementById('print-area').innerHTML = `
+                    <div class="max-w-4xl mx-auto">
+                        <div class="flex justify-between items-start border-b-2 border-[#1F3864] pb-3 mb-5">
+                            <div>
+                                <h1 class="text-2xl font-extrabold text-[#1F3864]">ЭлектроМонтаж РА — Смета под ключ</h1>
+                                <p class="text-xs text-slate-600 mt-1">Республика Абхазия | Тариф: ${tName}</p>
+                            </div>
+                            <div class="text-right text-xs text-slate-600">Дата: <strong>${dateStr}</strong></div>
+                        </div>
+
+                        ${t.selWorks.length ? `
+                            <h2 class="text-sm font-bold text-[#1F3864] uppercase mb-2">1. Электромонтажные работы</h2>
+                            <table class="w-full border-collapse border border-slate-200 mb-4">
+                                <thead><tr class="bg-[#1F3864] text-white text-[11px] uppercase"><th class="py-2 px-2 w-8">№</th><th class="py-2 px-2 text-left">Наименование</th><th class="py-2 px-2 w-24">Кол-во</th><th class="py-2 px-2 text-right w-24">Цена</th><th class="py-2 px-2 text-right w-28">Сумма</th></tr></thead>
+                                <tbody>${worksRows}</tbody>
+                            </table>
+                            <div class="text-right text-sm font-bold text-[#1F3864] mb-6">
+                                ${state.includeUsn ? `<div class="text-xs font-normal text-slate-600">Включая налог УСН (+6%): ${fmt(t.usnAmount)}</div>` : ''}
+                                Итого за работы: ${fmt(t.worksTotal)}
+                            </div>
+                        ` : ''}
+
+                        ${t.selMats.length ? `
+                            <h2 class="text-sm font-bold text-emerald-800 uppercase mb-2">2. Расходные материалы (закуп РФ)</h2>
+                            <table class="w-full border-collapse border border-slate-200 mb-4">
+                                <thead><tr class="bg-emerald-700 text-white text-[11px] uppercase"><th class="py-2 px-2 w-8">№</th><th class="py-2 px-2 text-left">Материал</th><th class="py-2 px-2 w-24">Кол-во</th><th class="py-2 px-2 text-right w-24">Цена</th><th class="py-2 px-2 text-right w-28">Сумма</th></tr></thead>
+                                <tbody>${matRows}</tbody>
+                            </table>
+                            <div class="text-right text-sm font-bold text-emerald-800 mb-6">
+                                ${state.includeDelivery ? `<div class="text-xs font-normal text-slate-600">Включая доставку из РФ (+${state.deliveryPercent}%): ${fmt(t.deliveryAmount)}</div>` : ''}
+                                Итого за материалы: ${fmt(t.matsTotal)}
+                            </div>
+                        ` : ''}
+
+                        <div class="border-t-2 border-[#1F3864] pt-3 flex justify-end">
+                            <div class="text-xl font-black text-[#1F3864]">ИТОГО ПОД КЛЮЧ: ${fmt(t.grandTotal)}</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-12 mt-14 text-xs text-slate-600">
+                            <div><div class="border-b border-slate-400 h-8"></div><div class="mt-1">Подпись Исполнителя (ИП)</div></div>
+                            <div><div class="border-b border-slate-400 h-8"></div><div class="mt-1">Подпись Заказчика</div></div>
+                        </div>
+                    </div>
+                `;
+                window.print();
+            }
+
+            // ===== СОБЫТИЯ =====
+            function setCalcTariff(t) {
+                state.tariff = t === 'abh' ? 'abh' : 'gal';
+                saveState();
+                updateTariffUI();
+                renderWorks();
+                renderHomeWorks();
+                updateSummaryBar();
+            }
+            window.setCalcTariff = setCalcTariff;
+            document.getElementById('tariff-btn-gal').addEventListener('click', () => setCalcTariff('gal'));
+            document.getElementById('tariff-btn-abh').addEventListener('click', () => setCalcTariff('abh'));
+
+            function switchCalcTab(tab) {
+                state.activeTab = ['works', 'home', 'materials'].includes(tab) ? tab : 'works';
+                saveState();
+                updateTabUI();
+                if (state.activeTab === 'home') renderHomeWorks();
+                if (state.activeTab === 'materials') renderMaterials();
+                if (state.activeTab === 'works') renderWorks();
+            }
+            window.switchCalcTab = switchCalcTab;
+            document.getElementById('tab-btn-works').addEventListener('click', () => switchCalcTab('works'));
+            document.getElementById('tab-btn-home').addEventListener('click', () => switchCalcTab('home'));
+            document.getElementById('tab-btn-materials').addEventListener('click', () => switchCalcTab('materials'));
+            const heroHusbandBtn = document.getElementById('hero-husband-btn');
+            if (heroHusbandBtn) {
+                heroHusbandBtn.addEventListener('click', () => switchCalcTab('home'));
+            }
+
+            document.getElementById('toggle-usn-tax').addEventListener('change', (e) => { state.includeUsn = e.target.checked; saveState(); updateSummaryBar(); });
+            document.getElementById('toggle-delivery').addEventListener('change', (e) => { state.includeDelivery = e.target.checked; saveState(); updateSummaryBar(); });
+            document.getElementById('delivery-percent-input').addEventListener('input', (e) => {
+                state.deliveryPercent = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+                saveState(); updateSummaryBar();
+            });
+
+            document.getElementById('works-search-input').addEventListener('input', (e) => { state.worksSearch = e.target.value; renderWorks(); });
+            document.getElementById('works-selected-only').addEventListener('change', (e) => { state.worksSelectedOnly = e.target.checked; renderWorks(); });
+
+            document.getElementById('toggle-auto-materials').addEventListener('change', (e) => {
+                state.autoMaterials = e.target.checked;
+                if (state.autoMaterials) { syncAutoMaterials(false); renderMaterials(); }
+                saveState();
+            });
+            document.getElementById('materials-selected-only').addEventListener('change', (e) => { state.materialsSelectedOnly = e.target.checked; renderMaterials(); });
+            document.getElementById('btn-recalc-materials').addEventListener('click', () => {
+                state.autoMaterials = true;
+                document.getElementById('toggle-auto-materials').checked = true;
+                syncAutoMaterials(true);
+                saveState();
+                renderMaterials();
+                showToast('Все расходники пересчитаны автоматически');
+            });
+
+            let allCollapsed = false;
+            document.getElementById('btn-toggle-all-cats').addEventListener('click', () => {
+                allCollapsed = !allCollapsed;
+                WORK_CATEGORIES.forEach(c => { state.collapsedCats[c.id] = allCollapsed; });
+                document.getElementById('toggle-all-cats-label').textContent = allCollapsed ? 'Развернуть все' : 'Свернуть все';
+                saveState(); renderWorks();
+            });
+
+            document.getElementById('btn-load-example').addEventListener('click', () => {
+                state.works.forEach(w => { w.qty = EXAMPLE_HOUSE_QTYS[w.id] || 0; });
+                state.collapsedCats = {};
+                state.autoMaterials = true;
+                document.getElementById('toggle-auto-materials').checked = true;
+                syncAutoMaterials(true);
+                saveState();
+                renderWorks();
+                renderMaterials();
+                const t = getTotals();
+                showToast(`Загружен 2-эт. дом: работа ${fmt(t.worksTotal)} + материалы ${fmt(t.matsTotal)}`);
+            });
+
+            document.getElementById('btn-reset-works').addEventListener('click', () => {
+                state.works.forEach(w => { w.qty = 0; });
+                if (state.autoMaterials) syncAutoMaterials(false);
+                saveState(); renderWorks(); renderMaterials();
+                showToast('Количества работ сброшены');
+            });
+
+            // Делегирование событий — РАБОТЫ
+            ['works-container', 'home-works-container'].forEach(cid => { const el = document.getElementById(cid); if (!el) return; el.addEventListener('click', (e) => {
+                const cat = e.target.closest('[data-toggle-cat]');
+                if (cat) {
+                    const id = cat.getAttribute('data-toggle-cat');
+                    state.collapsedCats[id] = !state.collapsedCats[id];
+                    saveState(); renderWorks(); return;
+                }
+                const inc = e.target.closest('[data-work-inc]');
+                if (inc) {
+                    const w = state.works.find(i => i.id === inc.getAttribute('data-work-inc'));
+                    if (w) { w.qty += 1; syncAutoMaterials(false); saveState(); renderWorks(); renderHomeWorks(); renderMaterials(); }
+                    return;
+                }
+                const dec = e.target.closest('[data-work-dec]');
+                if (dec) {
+                    const w = state.works.find(i => i.id === dec.getAttribute('data-work-dec'));
+                    if (w) { w.qty = Math.max(0, w.qty - 1); syncAutoMaterials(false); saveState(); renderWorks(); renderHomeWorks(); renderMaterials(); }
+                }
+            }); });
+
+            ['works-container', 'home-works-container'].forEach(cid => {
+                const containerEl = document.getElementById(cid);
+                if (!containerEl) return;
+                containerEl.addEventListener('input', (e) => {
+                const pId = e.target.getAttribute('data-work-price');
+                if (pId) {
+                    const w = state.works.find(i => i.id === pId);
+                    if (w) {
+                        const val = Math.max(0, Number(e.target.value) || 0);
+                        if (state.tariff === 'abh') w.priceAbh = val; else w.priceGal = val;
+                        const s = document.querySelector(`[data-work-sum="${pId}"]`);
+                        if (s) s.textContent = fmt(val * w.qty);
+                        saveState(); updateSummaryBar();
+                    }
+                    return;
+                }
+                const qId = e.target.getAttribute('data-work-qty');
+                if (qId) {
+                    const w = state.works.find(i => i.id === qId);
+                    if (w) {
+                        w.qty = Math.max(0, Number(e.target.value) || 0);
+                        const s = document.querySelector(`[data-work-sum="${qId}"]`);
+                        if (s) s.textContent = fmt(getWorkPrice(w) * w.qty);
+                        syncAutoMaterials(false);
+                        saveState(); updateSummaryBar();
+                    }
+                }
+            });
+            });
+
+            // Делегирование событий — МАТЕРИАЛЫ
+            document.getElementById('materials-container').addEventListener('click', (e) => {
+                const inc = e.target.closest('[data-mat-inc]');
+                if (inc) {
+                    const m = state.materials.find(i => i.id === inc.getAttribute('data-mat-inc'));
+                    if (m) { m.qty += 1; m.manual = true; saveState(); renderMaterials(); }
+                    return;
+                }
+                const dec = e.target.closest('[data-mat-dec]');
+                if (dec) {
+                    const m = state.materials.find(i => i.id === dec.getAttribute('data-mat-dec'));
+                    if (m) { m.qty = Math.max(0, m.qty - 1); m.manual = true; saveState(); renderMaterials(); }
+                    return;
+                }
+                const del = e.target.closest('[data-mat-del]');
+                if (del) {
+                    const id = del.getAttribute('data-mat-del');
+                    state.materials = state.materials.filter(i => i.id !== id);
+                    saveState(); renderMaterials();
+                    showToast('Материал удален');
+                }
+            });
+
+            document.getElementById('materials-container').addEventListener('input', (e) => {
+                const pId = e.target.getAttribute('data-mat-price');
+                if (pId) {
+                    const m = state.materials.find(i => i.id === pId);
+                    if (m) {
+                        m.price = Math.max(0, Number(e.target.value) || 0);
+                        const s = document.querySelector(`[data-mat-sum="${pId}"]`);
+                        if (s) s.textContent = fmt(m.price * m.qty);
+                        saveState(); updateSummaryBar();
+                    }
+                    return;
+                }
+                const qId = e.target.getAttribute('data-mat-qty');
+                if (qId) {
+                    const m = state.materials.find(i => i.id === qId);
+                    if (m) {
+                        m.qty = Math.max(0, Number(e.target.value) || 0);
+                        m.manual = true;
+                        const s = document.querySelector(`[data-mat-sum="${qId}"]`);
+                        if (s) s.textContent = fmt(m.price * m.qty);
+                        saveState(); updateSummaryBar();
+                    }
+                }
+            });
+
+            // Кнопки нижней панели
+            document.getElementById('bar-btn-copy').addEventListener('click', () => {
+                const t = getTotals();
+                if (!t.selWorks.length && !t.selMats.length) { showToast('Сначала выберите работы', true); return; }
+                const ta = document.createElement('textarea');
+                ta.value = buildFullEstimateText();
+                ta.style.position = 'fixed'; ta.style.left = '-9999px';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); showToast('Смета (работы + материалы) скопирована!'); }
+                catch (err) { showToast('Не удалось скопировать', true); }
+                document.body.removeChild(ta);
+            });
+            document.getElementById('bar-btn-print').addEventListener('click', printEstimate);
+            document.getElementById('bar-btn-send').addEventListener('click', () => {
+                const t = getTotals();
+                if (!t.selWorks.length && !t.selMats.length) { showToast('Сначала выберите работы', true); return; }
+                document.getElementById('contact-comment').value = buildFullEstimateText();
+                document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+                showToast('Полный расчет вставлен в форму заявки');
+            });
+
+            // Модальное окно добавления своего расходника
+            const matModal = document.getElementById('material-modal');
+            document.getElementById('btn-open-material-modal').addEventListener('click', () => { matModal.classList.remove('hidden'); matModal.classList.add('flex'); });
+            document.getElementById('close-material-modal').addEventListener('click', () => { matModal.classList.add('hidden'); matModal.classList.remove('flex'); });
+            matModal.addEventListener('click', (e) => { if (e.target === matModal) { matModal.classList.add('hidden'); matModal.classList.remove('flex'); } });
+            document.getElementById('material-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.materials.push({
+                    id: 'custom-m-' + Date.now(),
+                    name: document.getElementById('mat-name').value.trim(),
+                    unit: document.getElementById('mat-unit').value,
+                    price: Math.max(0, Number(document.getElementById('mat-price').value) || 0),
+                    qty: Math.max(1, Number(document.getElementById('mat-qty').value) || 1),
+                    manual: true,
+                    isCustom: true
+                });
+                saveState(); renderMaterials();
+                e.target.reset();
+                matModal.classList.add('hidden'); matModal.classList.remove('flex');
+                showToast('Свой расходник добавлен');
+            });
+
+            // Мобильное меню, FAQ, замер и форма контактов
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = document.getElementById('mobile-menu-icon');
+            mobileBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+            });
+            document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileIcon.className = 'fa-solid fa-bars text-lg';
+            }));
+
+            const measureModal = document.getElementById('measure-modal');
+            document.querySelectorAll('[data-open-modal="measure"]').forEach(b => b.addEventListener('click', () => {
+                measureModal.classList.remove('hidden'); measureModal.classList.add('flex');
+            }));
+            document.getElementById('close-measure-modal').addEventListener('click', () => {
+                measureModal.classList.add('hidden'); measureModal.classList.remove('flex');
+            });
+            measureModal.addEventListener('click', (e) => { if (e.target === measureModal) { measureModal.classList.add('hidden'); measureModal.classList.remove('flex'); } });
+            document.getElementById('measure-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                measureModal.classList.add('hidden'); measureModal.classList.remove('flex');
+                e.target.reset();
+                showToast('Заявка на замер принята! Скоро перезвоним.');
+            });
+            const photoInput = document.getElementById('contact-photo');
+            const photoLabel = document.getElementById('contact-photo-name');
+            photoInput.addEventListener('change', () => {
+                const files = Array.from(photoInput.files || []);
+                photoLabel.textContent = files.length
+                    ? 'Выбрано фото: ' + files.map(f => f.name).join(', ')
+                    : 'Можно прикрепить фото места установки, щитка, роутера или техники.';
+            });
+            document.getElementById('btn-photo-request').addEventListener('click', () => {
+                const comment = document.getElementById('contact-comment');
+                if (!comment.value.trim()) {
+                    comment.value = 'Нужна помощь по дому / технике (приложу фото).';
+                }
+                photoInput.focus();
+            });
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.target.reset();
+                photoLabel.textContent = 'Можно прикрепить фото места установки, щитка, роутера или техники.';
+                showToast('Ваша заявка и фото (если выбраны) отправлены!');
+            });
+
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.faq-item');
+                    const isOpen = item.classList.contains('open');
+                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+
+            // ===== ИНИЦИАЛИЗАЦИЯ =====
+            loadState();
+            document.getElementById('toggle-usn-tax').checked = state.includeUsn;
+            document.getElementById('toggle-delivery').checked = state.includeDelivery;
+            document.getElementById('delivery-percent-input').value = state.deliveryPercent;
+            document.getElementById('toggle-auto-materials').checked = state.autoMaterials;
+            updateTariffUI();
+            updateTabUI();
+            renderWorks();
+            renderHomeWorks();
+            renderMaterials();
+        })();
+    </script>
+</body>
+</html>
